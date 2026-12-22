@@ -20,14 +20,14 @@ Development of sequence [annotation](https://en.wikipedia.org/wiki/DNA_annotatio
 
 ## A general benchmark harness
 
-During (and shortly after) this codeathon, we developed a pilot implementation of a harness for running benchmarks across multiple platforms (local, cluster, cloud) in a consistent and straightforward manner. This harness depends on the Nextflow scripting language; once a benchmark is created, a new tool may be tested in the benchmark's harness by creating a simple docker image that links the tool up to the harness' API.  See [harness](harness) directory for details.
+During the codeathon we began a harness that runs any number of tools on a benchmark and scores them all with the same program. We finished it afterwards. It is a Nextflow workflow, and a tool is added by writing four short scripts. It has been run on a single server and has not yet been tested on a cluster or a cloud service. The harness is at <https://github.com/TravisWheelerLab/bagel>.
 
 ## Benchmark datasets
 
-Choices for benchmarks are endless. Given the time constraints caused by the duration of the codeathon, we settled on three benchmarks that would be (i) relatively simple to generate, (ii) probably useful for developers wishing to develop tools that annotate hard-to-label inputs, and (iii) lay the groundwork for other benchmarks. We capture each in folders within this repository (if links are not working, they will be live shortly):
-* [protein domains embedded within DNA decoys](benchmarks/transmark)
-* [annotating read that resist assembly](benchmarks/unassembled)
-* [incomplete protein domains (abbreviated contigs)](benchmarks/subsequences)
+Choices for benchmarks are endless. Given the time constraints caused by the duration of the codeathon, we settled on three benchmarks that would be (i) relatively simple to generate, (ii) probably useful for developers wishing to develop tools that annotate hard-to-label inputs, and (iii) lay the groundwork for other benchmarks. Each has a folder in this repository. The first two were completed in December 2026, after the codeathon, and their folders hold scripts that rebuild them. The third is still a pilot.
+* [protein domains embedded within DNA decoys](benchmarks/transmark) (completed)
+* [incomplete protein domains (abbreviated contigs)](benchmarks/subsequences) (completed at four contig lengths)
+* [annotating reads that resist assembly](benchmarks/unassembled) (pilot)
 
 Two wiki pages that may help in setting up Docker and/or cloud environments are: 
 [AWS with Nextflow](wiki/AWS-with-NextFlow) and [Nextflow with Docker](wiki/Nextflow-and-Docker-guides)

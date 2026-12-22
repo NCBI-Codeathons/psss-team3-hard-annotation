@@ -1,5 +1,35 @@
 # PSSS Team 3, Hard Annotation, Benchmarking of Short Divergent Sequences
 
+## Benchmark 2 as used in the paper (December 2026)
+
+The benchmark of incomplete domains in the PSSS codeathon paper was built
+after the codeathon, with `cut.sh` in this folder. The rest of this page
+describes the pilot from the codeathon, which used a different method
+(`generate_seqs.sh`).
+
+    ./cut.sh BENCHMARK1_PREFIX [OUTDIR]
+
+`cut.sh` takes benchmark 1 (see [../transmark](../transmark)) and cuts every
+target sequence into consecutive pieces of one length. It does this four
+times, for 150, 300, 600 and 1,200 nt. A cut that falls inside a planted
+sequence splits it into fragments, one on each piece, and each fragment of
+30 nt or more counts as a positive. The queries and the decoys are those of
+benchmark 1.
+
+| Piece length (nt) | Pieces | Positive fragments |
+|---|---|---|
+| 150 | 6,891,146 | 95,038 |
+| 300 | 3,445,576 | 61,666 |
+| 600 | 1,722,791 | 45,016 |
+| 1,200 | 861,397 | 36,720 |
+
+`cut.sh` compares the checksums of its output with the checksums of the files
+used in the paper. We ran it on 2026-12-22 on a fresh build of benchmark 1 and
+all eight matched. The cutting program is `bin/bagel-cut-benchmark` in
+https://github.com/TravisWheelerLab/bagel.
+
+## Pilot from the codeathon (2021)
+
 
 
 ## Working Goals
